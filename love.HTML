@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给王小山的告白 ❤</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    font-family:KaiTi,serif;
+    text-align:center;
+    color:pink;
+}
+
+/* ⭐ 星星 */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:0.2;}to{opacity:1;}}
+
+/* 🌠 流星 */
+.meteor{
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:linear-gradient(white,transparent);
+    opacity:0;
+    transform:rotate(45deg);
+    animation:meteor 2s linear forwards;
+}
+@keyframes meteor{
+    0%{opacity:1; transform:translate(0,0) rotate(45deg);}
+    100%{opacity:0; transform:translate(-300px,300px) rotate(45deg);}
+}
+
+/* ✨ 名字淡入 */
+#name{
+    position:absolute;
+    top:38%;
+    width:100%;
+    font-size:64px;
+    letter-spacing:12px;
+    opacity:0;
+    text-shadow:0 0 10px pink, 0 0 25px pink;
+    animation: fadeName 12s forwards 8s; 
+}
+@keyframes fadeName{to{opacity:1;}}
+
+/* 💗 心成长 */
+.heart{
+    position:absolute;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    font-size:72px;
+    animation:
+        grow 12s forwards 20s,
+        beat 1.2s infinite 32s;
+}
+@keyframes grow{to{transform:translate(-50%,-50%) scale(1);}}
+@keyframes beat{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.25);}
+}
+
+/* 💡 小提示 */
+#hint{
+    position:absolute;
+    bottom:25%;
+    width:100%;
+    font-size:28px;
+    color:pink;
+    text-shadow:0 0 10px pink;
+    opacity:1; /* 容器可见，句子内部控制淡入 */
+}
+#hint span{
+    display:block;
+    opacity:0;
+    animation-fill-mode: forwards;
+}
+/* 10句，每句间隔4秒 */
+#hint span:nth-child(1){animation:showHint 2s forwards 50s;}
+#hint span:nth-child(2){animation:showHint 2s forwards 54s;}
+#hint span:nth-child(3){animation:showHint 2s forwards 58s;}
+#hint span:nth-child(4){animation:showHint 2s forwards 62s;}
+#hint span:nth-child(5){animation:showHint 2s forwards 66s;}
+#hint span:nth-child(6){animation:showHint 2s forwards 70s;}
+#hint span:nth-child(7){animation:showHint 2s forwards 74s;}
+#hint span:nth-child(8){animation:showHint 2s forwards 78s;}
+#hint span:nth-child(9){animation:showHint 2s forwards 82s;}
+#hint span:nth-child(10){animation:showHint 2s forwards 86s;}
+
+@keyframes showHint{from{opacity:0;} to{opacity:1;}}
+
+/* 🌙 最终告白 */
+#love{
+    position:absolute;
+    bottom:15%;
+    width:100%;
+    font-size:32px;
+    opacity:0;
+    text-shadow:0 0 10px pink;
+    animation: fadeLove 10s forwards 111s;
+}
+@keyframes fadeLove{to{opacity:1;}}
+</style>
+</head>
+
+<body>
+
+<div id="name">王小山</div>
+<div class="heart">💗</div>
+
+<div id="hint">
+  <span>你发现了一个小细节了吗？</span>
+  <span>这是我昨天给你唱的歌，</span>
+  <span>你一定要全听完哦，</span>
+  <span>因为这是我花了一个下午做出来的。</span>
+  <span>每一个音符都在想你，</span>
+  <span>每一句歌词都藏着我的心意，</span>
+  <span>我希望你能感受到我的用心，</span>
+  <span>星星都在为我们闪烁，</span>
+  <span>流星也悄悄划过夜空，</span>
+  <span>这一刻，我只想告诉你——</span>
+</div>
+
+<div id="love">王小山，你愿意和我在一起吗？</div>
+
+<audio autoplay loop>
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+
+<script>
+/* ⭐ 星星 */
+for(let i=0;i<120;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=1+Math.random()*2+"s";
+  document.body.appendChild(s);
+}
+
+/* 🌠 流星 70-110秒 */
+function createMeteor(){
+  let m=document.createElement("div");
+  m.className="meteor";
+  m.style.left=Math.random()*window.innerWidth+"px";
+  m.style.top=Math.random()*window.innerHeight/2+"px";
+  document.body.appendChild(m);
+  setTimeout(()=>m.remove(),2000);
+}
+
+setTimeout(()=>{
+  let meteorInterval = setInterval(createMeteor,800);
+  setTimeout(()=>clearInterval(meteorInterval),40000); // 70-110秒
+},70000);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+   
